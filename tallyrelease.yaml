@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=./node_modules/@tallyrelease/cli/dist/tallyrelease.schema.json
+plugins:
+  node: {}
+branches:
+  - { name: main, line: default }
+defaults:
+  initialVersion: 0.1.0
+units:
+  ".":
+    id: harlequin-cnpg
+    release: true
+    tags: [source]
+    # The released version lives in pyproject.toml; package.json is only the CI wrapper.
+    versionFiles:
+      - { file: pyproject.toml }
+ignore: ["**/*.md", ".github/**", ".config/hk.pkl", ".editorconfig"]

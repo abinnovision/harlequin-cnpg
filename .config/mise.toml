@@ -1,0 +1,9 @@
+[tools]
+hk = "2.15.0"
+node = "26.14.0"
+python = "3.13.18"
+uv = "0.13.12"
+
+[settings]
+# Yarn is installed in the version that packageManager in package.json names.
+idiomatic_version_file_enable_tools = ["yarn"]

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+.idea/
+.DS_Store
+harlequin.toml

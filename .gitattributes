@@ -1,0 +1,5 @@
+# Mark Yarn related files
+/.yarn/**            linguist-vendored
+yarn.lock linguist-vendored
+yarn.lock -diff
+uv.lock -diff

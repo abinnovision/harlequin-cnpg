@@ -1,0 +1,21 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+// ruff runs through uv so it uses the version pinned in uv.lock.
+local uv = List("uv", "run")
+
+steps {
+	["ruff"] = (Builtins.ruff) { prefix = uv }
+	["ruff-format"] = (Builtins.ruff_format) { prefix = uv }
+}
+
+hooks {
+	["pre-commit"] {
+		fix = true
+	}
+	["commit-msg"] {
+		steps {
+			["conventional-commit"] = Builtins.check_conventional_commit
+		}
+	}
+}

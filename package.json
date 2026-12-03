@@ -1,0 +1,20 @@
+{
+  "name": "harlequin-cnpg",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CI wrapper for the app stack; the package itself is defined in pyproject.toml.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "uv build",
+    "check": "uv run ruff format --check . && uv run ruff check .",
+    "fix": "uv run ruff format . && uv run ruff check --fix .",
+    "test-unit": "uv run pytest"
+  },
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@tallyrelease/cli": "^0.8.0"
+  }
+}
