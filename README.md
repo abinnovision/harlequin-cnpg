@@ -4,15 +4,17 @@ A [Harlequin](https://harlequin.sh) adapter for [CloudNativePG](https://cloudnat
 
 ## Install
 
+Install from a release tag of this repository; uv builds the package from the source at that tag.
+
 ```bash
-uv tool install harlequin --with harlequin-cnpg
+uv tool install harlequin --with git+https://github.com/abinnovision/harlequin-cnpg@v0.1.0
 ```
 
 With [mise](https://mise.jdx.dev):
 
 ```toml
 [tools]
-"pipx:harlequin" = { version = "latest", uvx_args = "--with harlequin-cnpg" }
+"pipx:harlequin" = { version = "2.18.0", uvx_args = "--with git+https://github.com/abinnovision/harlequin-cnpg@v0.1.0" }
 ```
 
 `kubectl` must be on your `PATH` and able to read secrets and port-forward services in the cluster's namespace.
@@ -72,7 +74,7 @@ The `package.json` only exists for the shared CI stack, which runs `yarn build`,
 
 ## Releases
 
-Releases are cut by [tallyrelease](https://github.com/abinnovision/tallyrelease) from conventional commits. Merging the release PR tags the version and creates the GitHub release; the `Publish PyPI` job in `.github/workflows/ci.yaml` then builds that commit and uploads it to PyPI with Trusted Publishing.
+Releases are cut by [tallyrelease](https://github.com/abinnovision/tallyrelease) from conventional commits. Merging the release PR bumps the version in `pyproject.toml`, tags it as `v<version>` and creates the GitHub release. The package is not published to PyPI; install it from a tag as shown above.
 
 ## License
 
