@@ -1,6 +1,6 @@
 [project]
 name = "harlequin-cnpg"
-version = "0.0.0" # x-tallyrelease-version
+version = "0.1.0" # x-tallyrelease-version
 description = "Harlequin adapter for CloudNativePG clusters, connected through kubectl port-forward."
 readme = "README.md"
 license = "Apache-2.0"
