@@ -153,14 +153,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tallyrelease/cli@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "@tallyrelease/cli@npm:0.8.0"
+"@tallyrelease/cli@npm:^0.9.0":
+  version: 0.9.0
+  resolution: "@tallyrelease/cli@npm:0.9.0"
   dependencies:
     "@octokit/rest": "npm:^22.0.1"
-    "@tallyrelease/core": "npm:^0.8.0"
-    "@tallyrelease/plugins": "npm:^0.8.0"
-    commander: "npm:^15.0.0"
+    "@tallyrelease/core": "npm:^0.9.0"
+    "@tallyrelease/plugins": "npm:^0.9.0"
+    commander: "npm:^15.1.0"
     jiti: "npm:^2.7.0"
     picomatch: "npm:^4.0.7"
     tinyglobby: "npm:^0.2.17"
@@ -168,34 +168,34 @@ __metadata:
     zod: "npm:^4.6.7"
   bin:
     tallyrelease: dist/bin.js
-  checksum: 10/f5e24489f696c7a0102ed1e37b8482823a2d647179c2ed9069f94a6a3aedcf9f2daaceaad27807f803910f46a88db79091116887305e440d8263650219c8bd0f
+  checksum: 10/f3d6821efc84ca77cb7c2cc6410e77c513069a73ba5ad2bd0c8890ae6cdaceb519ee2bac4c02b866438f96f9fda8ae446e4b7e3dbaf31a2c4a1316a78147827e
   languageName: node
   linkType: hard
 
-"@tallyrelease/core@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "@tallyrelease/core@npm:0.8.0"
+"@tallyrelease/core@npm:^0.9.0":
+  version: 0.9.0
+  resolution: "@tallyrelease/core@npm:0.9.0"
   dependencies:
     "@standard-schema/spec": "npm:^1.1.0"
     picomatch: "npm:^4.0.7"
-    semver: "npm:^7.8.5"
+    semver: "npm:^7.8.6"
   peerDependencies:
     vitest: ^5.0.3
   peerDependenciesMeta:
     vitest:
       optional: true
-  checksum: 10/be719e8e25565023b9cf8242adb671e9680c2911750ddeff408f12984aa5b12d1ea26ec670336f425f5c8944ecf3972c9818c84e292861086c3d29c6008fc5d8
+  checksum: 10/d14d6e893a762fcb971a1fc7286a850e64d412711c0d4888c367b030eac45eb7db57074e1a250412f39762f1ea58d5e8540cbc5725982607b1c68a1dc2f788da
   languageName: node
   linkType: hard
 
-"@tallyrelease/plugins@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "@tallyrelease/plugins@npm:0.8.0"
+"@tallyrelease/plugins@npm:^0.9.0":
+  version: 0.9.0
+  resolution: "@tallyrelease/plugins@npm:0.9.0"
   dependencies:
-    "@tallyrelease/core": "npm:^0.8.0"
+    "@tallyrelease/core": "npm:^0.9.0"
     yaml: "npm:^2.9.1"
     zod: "npm:^4.6.7"
-  checksum: 10/5b1fbbadd1e45663d8c7b4e1f2b90d2b27f1f64326f541d577337e9140a328f94a16d8ff40c8018bfaf523b1f224d1c52b67624e7c80fc8a0cf46afb0c4a931c
+  checksum: 10/603f0301db6bf72ba53462b5cca1cb6f3e4e18cab36733d8e9fd4a897111f0ca25bb530735b06a314ba53475d197afd43afcb75738eec2ec78050085654b13e4
   languageName: node
   linkType: hard
 
@@ -206,7 +206,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^15.0.0":
+"commander@npm:^15.1.0":
   version: 15.1.0
   resolution: "commander@npm:15.1.0"
   checksum: 10/31eb448f2ccccf9c193d33c201fd44d2f5311db3d53c8831f650a7df94fa97bf252c7ac6d9ba4a44fce0ac1b667bc09c58311dbc24a2e98384befe2e6b3ecadf
@@ -236,7 +236,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "harlequin-cnpg@workspace:."
   dependencies:
-    "@tallyrelease/cli": "npm:^0.8.0"
+    "@tallyrelease/cli": "npm:^0.9.0"
   languageName: unknown
   linkType: soft
 
@@ -263,7 +263,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.8.5":
+"semver@npm:^7.8.6":
   version: 7.8.6
   resolution: "semver@npm:7.8.6"
   bin:
