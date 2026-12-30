@@ -2,16 +2,23 @@ import base64
 import json
 import os
 import stat
+from unittest.mock import Mock
 
 import pytest
 from harlequin.exception import HarlequinConnectionError
 from harlequin.plugins import load_adapter
+from harlequin_postgres import HarlequinPostgresAdapter
 
 from harlequin_cnpg import HarlequinCnpgAdapter
 
 SECRET = {
     k: base64.b64encode(v.encode()).decode()
     for k, v in {"username": "app", "password": "secret", "dbname": "app"}.items()
+}
+USER_SECRET = {
+    "user": SECRET["username"],
+    "password": SECRET["password"],
+    "dbname": SECRET["dbname"],
 }
 
 
@@ -25,6 +32,7 @@ def fake_kubectl(tmp_path, monkeypatch):
         f'echo "$@" >> {log}\n'
         'case "$*" in\n'
         f"  *'get secret pg-app'*) echo '{json.dumps({'data': SECRET})}' ;;\n"
+        f"  *'get secret pg-user'*) echo '{json.dumps({'data': USER_SECRET})}' ;;\n"
         "  *'get secret'*) echo 'secrets not found' >&2; exit 1 ;;\n"
         "  *port-forward*) echo 'service not found' >&2; exit 1 ;;\n"
         "esac\n"
@@ -61,3 +69,12 @@ def test_reads_secret_then_forwards_service(fake_kubectl):
     calls = fake_kubectl.read_text().splitlines()
     assert calls[0] == "--context ctx --namespace db get secret pg-app -o json"
     assert calls[1].startswith("--context ctx --namespace db port-forward svc/pg-ro ")
+
+
+@pytest.mark.parametrize("secret", ["app", "user"])
+def test_reads_user_from_username_or_user_key(fake_kubectl, monkeypatch, secret):
+    monkeypatch.setattr(HarlequinCnpgAdapter, "_start_forward", lambda self: 5432)
+    monkeypatch.setattr(HarlequinPostgresAdapter, "connect", lambda self: Mock())
+    adapter = HarlequinCnpgAdapter(conn_str=["pg"], secret=secret)
+    adapter.connect()
+    assert adapter.options["user"] == "app"

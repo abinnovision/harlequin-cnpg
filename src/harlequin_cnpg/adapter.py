@@ -136,7 +136,7 @@ class HarlequinCnpgAdapter(HarlequinPostgresAdapter):
             host="127.0.0.1",
             port=str(port),
             dbname=creds.get("dbname", "postgres"),
-            user=creds["username"],
+            user=creds.get("username") or creds["user"],
             password=creds["password"],
         )
         conn = super().connect()
