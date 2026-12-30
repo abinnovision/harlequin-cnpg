@@ -35,7 +35,7 @@ The cluster name can also be passed as the connection string: `harlequin -a cnpg
 | `--service`   | `rw`                     | CNPG service: `rw` (primary), `ro` (replicas) or `r`.  |
 | `--secret`    | `app`                    | Credentials secret suffix: `app` or `superuser`.       |
 
-It reads `<cluster>-<secret>` for `username`, `password` and `dbname`, and forwards `svc/<cluster>-<service>`.
+It reads `<cluster>-<secret>` for `username` (or `user`), `password` and `dbname`, and forwards `svc/<cluster>-<service>`.
 
 ### Profiles
 
